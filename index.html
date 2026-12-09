@@ -1,244 +1,650 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ga Boleh Senyum</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'modern': ['Inter', 'system-ui', 'sans-serif'],
-                        'display': ['Space Grotesk', 'sans-serif']
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 0.8s ease-in-out',
-                        'slide-up': 'slideUp 1s ease-out',
-                        'bounce-gentle': 'bounceGentle 2s ease-in-out infinite',
-                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite alternate'
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes bounceGentle {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-        @keyframes pulseGlow {
-            from { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
-            to { box-shadow: 0 0 30px rgba(59, 130, 246, 0.8); }
-        }
-        .gradient-bg {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
-        }
-        .glass-effect {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .text-gradient {
-            background: linear-gradient(135deg, #60a5fa, #c084fc, #f472b6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .hover-scale {
-            transition: all 0.3s ease;
-        }
-        .hover-scale:hover {
-            transform: scale(1.05);
-        }
-        .speech-bubble {
-            position: relative;
-            padding: 1.5rem;
-            border-radius: 20px;
-            margin: 1rem 0;
-        }
-        .speech-bubble::before {
-            content: '';
-            position: absolute;
-            top: -10px;
-            left: 30px;
-            width: 20px;
-            height: 20px;
-            background: inherit;
-            transform: rotate(45deg);
-            border-radius: 3px;
-        }
-        .floating-elements {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            pointer-events: none;
-        }
-        .floating-elements::before,
-        .floating-elements::after {
-            content: '';
-            position: absolute;
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
-            border-radius: 50%;
-            animation: float 6s ease-in-out infinite;
-        }
-        .floating-elements::before {
-            top: 10%;
-            right: 10%;
-            animation-delay: 0s;
-        }
-        .floating-elements::after {
-            bottom: 10%;
-            left: 10%;
-            animation-delay: 3s;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(180deg); }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GA BOLEH SENYUM — Warung Semangat</title>
+  <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans untuk kesan Neo-Brutalist modern ala Gumroad -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Space+Grotesk:wght@700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & NEO-BRUTALISM UTILITIES (GUMROAD INSPIRED)
+       ========================================================================== */
+    :root {
+      --bg-cream: #F4F4F0;
+      --gumroad-pink: #FF90E8;
+      --electric-yellow: #FFC900;
+      --vibrant-mint: #23A094;
+      --mint-light: #90EE90;
+      --pure-white: #FFFFFF;
+      --pitch-black: #000000;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--pitch-black);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      /* Pola titik halus khas kanvas Gumroad */
+      background-image: radial-gradient(#000000 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Border & Hard Drop Shadow Khas Neo-Brutalism */
+    .brutal-box {
+      border: 3.5px solid var(--pitch-black);
+      box-shadow: 6px 6px 0px var(--pitch-black);
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.15s ease;
+    }
+
+    .brutal-box-lg {
+      border: 4px solid var(--pitch-black);
+      box-shadow: 8px 8px 0px var(--pitch-black);
+    }
+
+    /* Efek Tekan Fisik / Mekanis saat Hover & Active */
+    .brutal-interactive {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brutal-interactive:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 4px 4px 0px var(--pitch-black);
+    }
+
+    .brutal-interactive:active {
+      transform: translate(6px, 6px);
+      box-shadow: 0px 0px 0px var(--pitch-black);
+    }
+
+    /* Marquee Ticker Berjalan di Bagian Atas */
+    .marquee-wrapper {
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--pitch-black);
+      color: var(--electric-yellow);
+      border-bottom: 4px solid var(--pitch-black);
+      white-space: nowrap;
+      padding: 10px 0;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: marqueeScroll 20s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Animasi Munculnya Kartu Punchline */
+    @keyframes popInPunchline {
+      0% {
+        opacity: 0;
+        transform: scale(0.92) rotate(-2deg) translateY(14px);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.02) rotate(0.8deg) translateY(-2px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(-0.5deg) translateY(0);
+      }
+    }
+
+    .punchline-reveal {
+      animation: popInPunchline 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Stempel "TERIMA SEMANGAT" */
+    @keyframes stampSlam {
+      0% {
+        opacity: 0;
+        transform: scale(2.4) rotate(-18deg);
+      }
+      60% {
+        opacity: 1;
+        transform: scale(0.95) rotate(-6deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(-8deg);
+      }
+    }
+
+    .stamp-active {
+      animation: stampSlam 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Partikel Confetti Geometris */
+    .confetti-piece {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border: 2.5px solid #000000;
+      box-shadow: 2px 2px 0px #000000;
+    }
+
+    /* Floating SVG Sticker Gentle Motion */
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-6px) rotate(6deg);
+      }
+    }
+
+    .sticker-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+  </style>
 </head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#FF90E8] selection:text-black">
 
-<body class="gradient-bg font-modern min-h-screen relative overflow-x-hidden">
-    <!-- Floating Background Elements -->
-    <div class="floating-elements"></div>
-    
-    <!-- Main Content -->
-    <div class="relative z-10">
-        <!-- Hero Section -->
-        <section id="home" class="min-h-screen flex items-center justify-center pt-20 pb-16">
-            <div class="container mx-auto px-6 lg:px-8">
-                <div class="max-w-4xl mx-auto">
-                    <!-- Header Title -->
-                    <div class="text-center mb-16 animate-fade-in">
-                        <h1 class="font-display text-5xl md:text-7xl font-bold mb-6">
-                            <span class="text-gradient">Percakapan</span>
-                            <br>
-                            <span class="text-white">di Sebuah Warung</span>
-                        </h1>
-                        <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full"></div>
-                    </div>
-
-                    <!-- Conversation Container -->
-                    <div class="space-y-8 animate-slide-up">
-                        <!-- Bocil's First Message -->
-                        <div class="flex items-start space-x-4">
-                            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center flex-shrink-0 animate-bounce-gentle">
-                                <span class="text-white font-bold text-lg">B</span>
-                            </div>
-                            <div class="glass-effect speech-bubble hover-scale max-w-lg">
-                                <p class="text-sm font-medium text-blue-300 mb-2">Bocil berkata:</p>
-                                <p class="text-white text-lg leading-relaxed">
-                                    "Assalamualaikum, <span class="text-sky-400 font-semibold">Beli...!!!</span>"
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Ibu Warung's Response -->
-                        <div class="flex items-start space-x-4 justify-end">
-                            <div class="glass-effect speech-bubble hover-scale max-w-lg bg-gradient-to-br from-purple-900/30 to-pink-900/30">
-                                <p class="text-sm font-medium text-purple-300 mb-2">Ibu Pemilik Warung:</p>
-                                <p class="text-white text-lg leading-relaxed">
-                                    "Walaikumussalam, Beli apa <span class="text-yellow-400 font-semibold">Dek</span>?"
-                                </p>
-                            </div>
-                            <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center flex-shrink-0 animate-bounce-gentle">
-                                <span class="text-white font-bold text-lg">I</span>
-                            </div>
-                        </div>
-
-                        <!-- Bocil's Final Message -->
-                        <div class="flex items-start space-x-4">
-                            <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center flex-shrink-0 animate-bounce-gentle">
-                                <span class="text-white font-bold text-lg">B</span>
-                            </div>
-                            <div class="glass-effect speech-bubble hover-scale max-w-xl animate-pulse-glow">
-                                <p class="text-sm font-medium text-green-300 mb-2">Bocil:</p>
-                                <p class="text-white text-lg leading-relaxed">
-                                    "Beli <span class="text-red-400 font-bold text-xl">Semangatnya</span> dua ya bu, satu buat Saya satu lagi buat yang baca."
-                                </p>
-                                <div class="mt-4 flex space-x-2">
-                                    <span class="inline-block animate-bounce-gentle" style="animation-delay: 0s;">❤️</span>
-                                    <span class="inline-block animate-bounce-gentle" style="animation-delay: 0.2s;">✨</span>
-                                    <span class="inline-block animate-bounce-gentle" style="animation-delay: 0.4s;">💪</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Modern Footer -->
-        <footer class="relative z-10 py-16 border-t border-white/10">
-            <div class="container mx-auto px-6 lg:px-8">
-                <!-- Social Media Icons -->
-                <div class="flex justify-center space-x-6 mb-12">
-                    <!-- YouTube -->
-                    <a href="https://www.youtube.com/channel/UCbosdwBjMMJEzguSGoNgeAw" 
-                       target="_blank"
-                       class="w-14 h-14 glass-effect rounded-2xl flex items-center justify-center text-white/70 hover:text-red-400 hover:scale-110 transition-all duration-300 group">
-                        <svg class="w-6 h-6 group-hover:scale-125 transition-transform" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                        </svg>
-                    </a>
-
-                    <!-- Instagram -->
-                    <a href="https://www.instagram.com/alfianadhaaa" 
-                       target="_blank"
-                       class="w-14 h-14 glass-effect rounded-2xl flex items-center justify-center text-white/70 hover:text-pink-400 hover:scale-110 transition-all duration-300 group">
-                        <svg class="w-6 h-6 group-hover:scale-125 transition-transform" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/>
-                        </svg>
-                    </a>
-
-                    <!-- Twitter -->
-                    <a href="https://twitter.com/AlfianAdha4" 
-                       target="_blank"
-                       class="w-14 h-14 glass-effect rounded-2xl flex items-center justify-center text-white/70 hover:text-blue-400 hover:scale-110 transition-all duration-300 group">
-                        <svg class="w-6 h-6 group-hover:scale-125 transition-transform" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-                        </svg>
-                    </a>
-
-                    <!-- TikTok -->
-                    <a href="https://www.tiktok.com/@langkahpulang3" 
-                       target="_blank"
-                       class="w-14 h-14 glass-effect rounded-2xl flex items-center justify-center text-white/70 hover:text-white hover:scale-110 transition-all duration-300 group">
-                        <svg class="w-6 h-6 group-hover:scale-125 transition-transform" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Footer Text -->
-                <div class="text-center">
-                    <p class="text-white/70 text-lg font-medium">
-                        Dibuat dengan sepenuh 
-                        <span class="text-pink-400 animate-pulse text-2xl">❤️</span>
-                    </p>
-                    <p class="text-white/50 text-sm mt-2 font-light">
-                        Semoga hari-harimu selalu penuh semangat! ✨
-                    </p>
-                </div>
-            </div>
-        </footer>
+  <!-- ========================================================================
+       1. TOP MARQUEE / TICKER BANNER
+       ======================================================================== -->
+  <header class="marquee-wrapper" aria-label="Pengumuman Warung">
+    <div class="marquee-track font-display font-bold text-sm sm:text-base tracking-wider uppercase">
+      <span>
+        ⚡ GA BOLEH SENYUM • AWAS BAPER • WARUNG SEMANGAT 24 JAM • STOK SEMANGAT TERBATAS • GRATIS UNTUK YANG BACA •
+      </span>
+      <span>
+        ⚡ GA BOLEH SENYUM • AWAS BAPER • WARUNG SEMANGAT 24 JAM • STOK SEMANGAT TERBATAS • GRATIS UNTUK YANG BACA •
+      </span>
     </div>
+  </header>
+
+  <!-- ========================================================================
+       2. MAIN CONTAINER
+       ======================================================================== -->
+  <main class="w-full max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12 relative">
+
+    <!-- Dekorasi Stiker Geometris Neo-Brutalist (Bintang & Petir) -->
+    <svg
+      class="hidden sm:block w-14 h-14 absolute -top-2 -left-4 sticker-float pointer-events-none"
+      viewBox="0 0 64 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M32 2L39.5 22.5L60 30L39.5 37.5L32 58L24.5 37.5L4 30L24.5 22.5L32 2Z"
+        fill="#FFC900"
+        stroke="#000000"
+        stroke-width="3.5"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+    <svg
+      class="hidden sm:block w-12 h-12 absolute top-16 -right-3 sticker-float pointer-events-none"
+      style="animation-delay: 1.2s;"
+      viewBox="0 0 64 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <polygon
+        points="36,4 12,36 30,36 26,60 52,26 34,26"
+        fill="#FF90E8"
+        stroke="#000000"
+        stroke-width="3.5"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+    <!-- ======================================================================
+         HERO HEADER SECTION
+         ====================================================================== -->
+    <section class="bg-white brutal-box-lg rounded-md p-6 sm:p-8 mb-8 relative">
+      <!-- Badge Edisi -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span
+          class="inline-flex items-center gap-1.5 bg-[#FFC900] text-black font-display font-bold text-xs sm:text-sm px-3.5 py-1.5 border-[3px] border-black shadow-[3px_3px_0px_#000000] rounded-full uppercase tracking-wide"
+        >
+          <span>🏪</span> EDISI WARUNG
+        </span>
+
+        <span
+          class="inline-flex items-center gap-1.5 bg-[#90EE90] text-black font-bold text-xs px-3 py-1 border-[2.5px] border-black rounded-sm uppercase"
+        >
+          ● BUKA TERUS
+        </span>
+      </div>
+
+      <!-- Judul Utama -->
+      <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl uppercase leading-[1.05] tracking-tight text-black mb-4">
+        GA BOLEH
+        <span class="inline-block bg-[#FF90E8] px-3 py-0.5 border-[3.5px] border-black shadow-[4px_4px_0px_#000000] -rotate-1 mt-1 sm:mt-0">
+          SENYUM!
+        </span>
+      </h1>
+
+      <!-- Subjudul -->
+      <div class="inline-block bg-[#F4F4F0] border-[3px] border-black px-4 py-2 rounded-sm">
+        <p class="font-bold text-base sm:text-lg text-black flex items-center gap-2">
+          <span>💬</span>
+          <span>Percakapan di Sebuah Warung</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         DIALOGUE CARDS SECTION (PERCAKAPAN WARUNG)
+         ====================================================================== -->
+    <section aria-label="Dialog Percakapan Warung" class="space-y-6 mb-8">
+
+      <!-- KARTU 1: BOCIL -->
+      <article class="bg-white brutal-box rounded-md p-5 sm:p-6 relative">
+        <div class="flex items-start gap-4">
+          <!-- Avatar Inisial B -->
+          <div
+            class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 bg-[#FFC900] border-[3.5px] border-black shadow-[4px_4px_0px_#000000] rounded-sm flex items-center justify-center font-display font-bold text-2xl sm:text-3xl text-black"
+            aria-hidden="true"
+          >
+            B
+          </div>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="bg-black text-white font-bold text-xs sm:text-sm px-2.5 py-0.5 rounded-sm uppercase tracking-wide">
+                Bocil berkata:
+              </span>
+              <span class="text-xs font-bold text-neutral-600">#Pembeli</span>
+            </div>
+
+            <p class="text-lg sm:text-xl font-extrabold text-black leading-snug">
+              "Assalamualaikum, Beli...!!!"
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- KARTU 2: IBU PEMILIK WARUNG -->
+      <article class="bg-white brutal-box rounded-md p-5 sm:p-6 relative sm:ml-6">
+        <div class="flex items-start gap-4">
+          <!-- Avatar Inisial I -->
+          <div
+            class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 bg-[#23A094] border-[3.5px] border-black shadow-[4px_4px_0px_#000000] rounded-sm flex items-center justify-center font-display font-bold text-2xl sm:text-3xl text-white"
+            aria-hidden="true"
+          >
+            I
+          </div>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="bg-[#90EE90] text-black border-[2.5px] border-black font-bold text-xs sm:text-sm px-2.5 py-0.5 rounded-sm uppercase tracking-wide">
+                Ibu Pemilik Warung:
+              </span>
+              <span class="text-xs font-bold text-neutral-600">#JuraganWarung</span>
+            </div>
+
+            <p class="text-lg sm:text-xl font-extrabold text-black leading-snug">
+              "Walaikumussalam, Beli apa Dek?"
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- TOMBOL INTERAKTIF UNTUK MEMBUKA / MENYEMBUNYIKAN JAWABAN BOCIL (OPSIONAL INTERAKSI) -->
+      <div id="revealControlWrapper" class="hidden">
+        <button
+          id="revealBtn"
+          type="button"
+          class="w-full bg-[#FFC900] text-black font-display font-bold text-base sm:text-lg py-3.5 px-6 rounded-md brutal-box brutal-interactive flex items-center justify-center gap-2 uppercase tracking-wide"
+        >
+          <span>👀</span>
+          <span>Lihat Jawaban Bocil</span>
+        </button>
+      </div>
+
+      <!-- KARTU 3: BOCIL (PUNCHLINE) -->
+      <article
+        id="punchlineCard"
+        class="bg-[#FF90E8] brutal-box-lg rounded-md p-6 sm:p-7 relative punchline-reveal"
+      >
+        <!-- Stiker Sudut Kanan Atas -->
+        <div
+          class="absolute -top-4 -right-3 bg-[#FFC900] border-[3px] border-black shadow-[3px_3px_0px_#000000] px-3 py-1 rounded-full font-display font-bold text-xs uppercase rotate-6"
+        >
+          ★ PUNCHLINE!
+        </div>
+
+        <div class="flex items-start gap-4">
+          <!-- Avatar Inisial B -->
+          <div
+            class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 bg-[#FFC900] border-[3.5px] border-black shadow-[4px_4px_0px_#000000] rounded-sm flex items-center justify-center font-display font-bold text-2xl sm:text-3xl text-black"
+            aria-hidden="true"
+          >
+            B
+          </div>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-2.5">
+              <span class="bg-black text-[#FF90E8] font-bold text-xs sm:text-sm px-3 py-0.5 rounded-sm uppercase tracking-wide">
+                Bocil:
+              </span>
+              <span class="bg-white border-[2px] border-black text-black font-bold text-xs px-2 py-0.5 rounded-sm">
+                Tuh kan senyum 😄
+              </span>
+            </div>
+
+            <blockquote class="text-xl sm:text-2xl font-extrabold text-black leading-snug mb-4">
+              "Beli Semangatnya dua ya bu, satu buat Saya satu lagi buat yang baca." ❤️ ✨ 💪
+            </blockquote>
+
+            <!-- Stempel Konfirmasi Penerimaan Semangat (Muncul setelah tombol diklik) -->
+            <div
+              id="energyStamp"
+              class="hidden inline-block bg-white border-[3.5px] border-black shadow-[4px_4px_0px_#000000] px-4 py-2 rounded-sm mb-2"
+            >
+              <p class="font-display font-bold text-sm sm:text-base text-black uppercase tracking-wide flex items-center gap-2">
+                <span class="text-lg">✅</span>
+                <span>Semangat Diterima! +100% Energi</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ======================================================================
+         ACTION BAR: TOMBOL AMBIL JATAH SEMANGAT & MODE ULANGI
+         ====================================================================== -->
+    <section class="grid grid-cols-1 sm:grid-cols-12 gap-4 mb-10">
+      <!-- Tombol Utama: Ambil Jatah Semangatmu -->
+      <button
+        id="claimEnergyBtn"
+        type="button"
+        class="sm:col-span-8 bg-[#FFC900] hover:bg-[#ffd433] text-black font-display font-bold text-base sm:text-lg py-4 px-6 rounded-md brutal-box brutal-interactive flex items-center justify-center gap-2.5 uppercase tracking-wide"
+      >
+        <span>Ambil Jatah Semangatmu! ⚡</span>
+        <span
+          id="energyCounterBadge"
+          class="bg-black text-[#FFC900] text-xs font-extrabold px-2.5 py-1 rounded-sm"
+        >
+          0x
+        </span>
+      </button>
+
+      <!-- Tombol Sekunder: Sembunyikan/Ulangi Percakapan -->
+      <button
+        id="toggleSpoilerBtn"
+        type="button"
+        class="sm:col-span-4 bg-white hover:bg-[#F4F4F0] text-black font-display font-bold text-sm sm:text-base py-4 px-4 rounded-md brutal-box brutal-interactive flex items-center justify-center gap-2 uppercase"
+        title="Sembunyikan atau tampilkan ulang punchline"
+      >
+        <span>🔄</span>
+        <span id="toggleSpoilerText">Sembunyikan</span>
+      </button>
+    </section>
+
+    <!-- ======================================================================
+         FOOTER CARD & BAGIKAN SEMANGAT
+         ====================================================================== -->
+    <footer class="bg-black text-white border-[4px] border-black shadow-[8px_8px_0px_#FF90E8] rounded-md p-6 sm:p-8 relative">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <span class="inline-block bg-[#23A094] text-white border-[2px] border-white font-bold text-xs px-2.5 py-0.5 rounded-sm uppercase tracking-wider">
+            Pesan Penutup
+          </span>
+          <p class="text-base sm:text-lg font-bold leading-relaxed text-white">
+            "Dibuat dengan sepenuh ❤️ — Semoga hari-harimu selalu penuh semangat! ✨"
+          </p>
+        </div>
+
+        <!-- Tombol Bagikan Semangat -->
+        <div class="shrink-0">
+          <button
+            id="shareBtn"
+            type="button"
+            class="w-full sm:w-auto bg-[#FF90E8] text-black font-display font-bold text-sm sm:text-base py-3.5 px-5 rounded-md border-[3px] border-white shadow-[4px_4px_0px_#FFC900] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#FFC900] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all flex items-center justify-center gap-2 uppercase cursor-pointer"
+          >
+            <span>📤</span>
+            <span>Bagikan Semangat</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION (NEO-BRUTALIST POPUP)
+       ======================================================================== -->
+  <div
+    id="brutalToast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 left-5 sm:left-auto sm:max-w-sm z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-200"
+  >
+    <div class="bg-[#90EE90] text-black border-[3.5px] border-black shadow-[6px_6px_0px_#000000] rounded-md p-4 flex items-center gap-3">
+      <span class="text-2xl shrink-0" id="toastIcon">🎉</span>
+      <div>
+        <p class="font-display font-bold text-sm uppercase tracking-wide" id="toastTitle">
+          Berhasil Disalin!
+        </p>
+        <p class="text-xs sm:text-sm font-bold text-black/90" id="toastMessage">
+          Pesan semangat siap dikirim ke temanmu!
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT: INTERAKSI, CONFETTI GEOMETRIS & CLIPBOARD
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Referensi Elemen DOM
+      const claimEnergyBtn = document.getElementById('claimEnergyBtn');
+      const energyCounterBadge = document.getElementById('energyCounterBadge');
+      const energyStamp = document.getElementById('energyStamp');
+      const punchlineCard = document.getElementById('punchlineCard');
+      const revealControlWrapper = document.getElementById('revealControlWrapper');
+      const revealBtn = document.getElementById('revealBtn');
+      const toggleSpoilerBtn = document.getElementById('toggleSpoilerBtn');
+      const toggleSpoilerText = document.getElementById('toggleSpoilerText');
+      const shareBtn = document.getElementById('shareBtn');
+      const brutalToast = document.getElementById('brutalToast');
+      const toastTitle = document.getElementById('toastTitle');
+      const toastMessage = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+
+      let energyCount = 0;
+      let isPunchlineVisible = true;
+      let toastTimeout = null;
+
+      // Fungsi Menampilkan Toast Notification ala Neo-Brutalism
+      function showBrutalToast(icon, title, message) {
+        toastIcon.textContent = icon;
+        toastTitle.textContent = title;
+        toastMessage.textContent = message;
+
+        brutalToast.classList.remove('opacity-0', 'translate-y-4');
+        brutalToast.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          brutalToast.classList.remove('opacity-100', 'translate-y-0');
+          brutalToast.classList.add('opacity-0', 'translate-y-4');
+        }, 3200);
+      }
+
+      // Fungsi Ledakan Confetti Geometris Neo-Brutalist (Kotak & Lingkaran ber-border hitam)
+      function launchBrutalConfetti(originX, originY) {
+        const colors = ['#FF90E8', '#FFC900', '#23A094', '#90EE90', '#FFFFFF'];
+        const particleCount = 26;
+
+        for (let i = 0; i < particleCount; i++) {
+          const piece = document.createElement('div');
+          piece.className = 'confetti-piece';
+
+          const size = Math.floor(Math.random() * 10) + 10; // 10px - 20px
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          const isCircle = Math.random() > 0.5;
+
+          piece.style.width = `${size}px`;
+          piece.style.height = `${size}px`;
+          piece.style.backgroundColor = color;
+          piece.style.borderRadius = isCircle ? '50%' : '2px';
+          piece.style.left = `${originX}px`;
+          piece.style.top = `${originY}px`;
+
+          document.body.appendChild(piece);
+
+          // Arah ledakan acak ke atas dan menyamping
+          const angle = (Math.random() * Math.PI * 2);
+          const velocity = 90 + Math.random() * 170;
+          const destX = Math.cos(angle) * velocity;
+          const destY = Math.sin(angle) * velocity - 80;
+          const rotation = (Math.random() - 0.5) * 540;
+
+          const animation = piece.animate(
+            [
+              {
+                transform: 'translate(-50%, -50%) scale(1) rotate(0deg)',
+                opacity: 1
+              },
+              {
+                transform: `translate(calc(-50% + ${destX}px), calc(-50% + ${destY + 120}px)) scale(0.85) rotate(${rotation}deg)`,
+                opacity: 0
+              }
+            ],
+            {
+              duration: 750 + Math.random() * 350,
+              easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+              fill: 'forwards'
+            }
+          );
+
+          animation.onfinish = () => {
+            piece.remove();
+          };
+        }
+      }
+
+      // Event Listener: Tombol "Ambil Jatah Semangatmu! ⚡"
+      claimEnergyBtn.addEventListener('click', (e) => {
+        energyCount += 1;
+        energyCounterBadge.textContent = `${energyCount}x`;
+
+        // Pastikan punchline terbuka saat mengambil jatah semangat
+        if (!isPunchlineVisible) {
+          setPunchlineVisibility(true);
+        }
+
+        // Tampilkan stempel konfirmasi di dalam kartu punchline
+        energyStamp.classList.remove('hidden', 'stamp-active');
+        void energyStamp.offsetWidth; // Trigger reflow untuk ulang animasi
+        energyStamp.classList.add('stamp-active');
+
+        // Titik koordinat tombol untuk confetti
+        const rect = claimEnergyBtn.getBoundingClientRect();
+        const originX = e.clientX || rect.left + rect.width / 2;
+        const originY = e.clientY || rect.top + rect.height / 2;
+        launchBrutalConfetti(originX, originY);
+
+        // Feedback toast
+        if (energyCount === 1) {
+          showBrutalToast('⚡', 'Semangat Diterima!', '+100% Energi berhasil masuk ke harimu!');
+        } else {
+          showBrutalToast('🔥', `Combo Semangat ${energyCount}x!`, 'Stok semangatmu melimpah ruah hari ini!');
+        }
+      });
+
+      // Fungsi Mengatur Visibilitas Punchline
+      function setPunchlineVisibility(visible) {
+        isPunchlineVisible = visible;
+        if (visible) {
+          revealControlWrapper.classList.add('hidden');
+          punchlineCard.classList.remove('hidden', 'punchline-reveal');
+          void punchlineCard.offsetWidth;
+          punchlineCard.classList.add('punchline-reveal');
+          toggleSpoilerText.textContent = 'Sembunyikan';
+        } else {
+          punchlineCard.classList.add('hidden');
+          revealControlWrapper.classList.remove('hidden');
+          toggleSpoilerText.textContent = 'Tampilkan';
+        }
+      }
+
+      // Event Listener: Tombol Toggle Sembunyikan / Tampilkan
+      toggleSpoilerBtn.addEventListener('click', () => {
+        setPunchlineVisibility(!isPunchlineVisible);
+      });
+
+      // Event Listener: Tombol "Lihat Jawaban Bocil"
+      revealBtn.addEventListener('click', (e) => {
+        setPunchlineVisibility(true);
+        const rect = punchlineCard.getBoundingClientRect();
+        launchBrutalConfetti(rect.left + rect.width / 2, rect.top + 40);
+      });
+
+      // Event Listener: Tombol "Bagikan Semangat" (Copy teks & link ke clipboard)
+      shareBtn.addEventListener('click', () => {
+        const shareText =
+          '🏪 *GA BOLEH SENYUM — Percakapan di Sebuah Warung*\n\n' +
+          '👦 Bocil: "Assalamualaikum, Beli...!!!"\n' +
+          '👩 Ibu Warung: "Walaikumussalam, Beli apa Dek?"\n' +
+          '👦 Bocil: "Beli Semangatnya dua ya bu, satu buat Saya satu lagi buat yang baca." ❤️ ✨ 💪\n\n' +
+          'Semoga hari-harimu selalu penuh semangat! ✨';
+
+        // Menggunakan textarea + execCommand('copy') agar kompatibel penuh di dalam iframe maupun browser modern
+        const tempInput = document.createElement('textarea');
+        tempInput.value = shareText;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+
+        try {
+          const successful = document.execCommand('copy');
+          if (successful) {
+            showBrutalToast('📋', 'Teks Disalin!', 'Tinggal paste di WhatsApp / IG Story buat nyebarin semangat!');
+          } else {
+            showBrutalToast('✨', 'Siap Dibagikan!', 'Salin manual pesan di atas untuk temanmu!');
+          }
+        } catch (err) {
+          showBrutalToast('✨', 'Semangat Terkirim!', 'Terima kasih sudah berbagi energi positif!');
+        } finally {
+          document.body.removeChild(tempInput);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
