@@ -318,22 +318,38 @@
         </div>
       </article>
 
-      <!-- TOMBOL INTERAKTIF UNTUK MEMBUKA / MENYEMBUNYIKAN JAWABAN BOCIL (OPSIONAL INTERAKSI) -->
-      <div id="revealControlWrapper" class="hidden">
+      <!-- KOTAK MISTERI / KARTU TERKUNCI JAWABAN BOCIL (DEFAULT TAMPIL PERTAMA) -->
+      <div
+        id="revealControlWrapper"
+        class="bg-[#FFC900] brutal-box-lg rounded-md p-6 sm:p-7 relative text-center"
+      >
+        <div
+          class="inline-flex items-center gap-1.5 bg-black text-[#FFC900] font-display font-bold text-xs px-3 py-1 rounded-sm uppercase tracking-wider mb-3"
+        >
+          <span>🔒</span>
+          <span>JAWABAN TERKUNCI</span>
+        </div>
+
+        <p class="font-display font-bold text-xl sm:text-2xl text-black mb-2">
+          ??? (Bocil mau beli apa ya?)
+        </p>
+        <p class="text-sm sm:text-base font-bold text-black/80 mb-5">
+          Tahan senyum dulu sebelum klik tombol di bawah ini!
+        </p>
+
         <button
           id="revealBtn"
           type="button"
-          class="w-full bg-[#FFC900] text-black font-display font-bold text-base sm:text-lg py-3.5 px-6 rounded-md brutal-box brutal-interactive flex items-center justify-center gap-2 uppercase tracking-wide"
+          class="w-full sm:w-auto mx-auto bg-[#FF90E8] hover:bg-[#ffa3ec] text-black font-display font-bold text-base sm:text-lg py-3.5 px-7 rounded-md brutal-box brutal-interactive inline-flex items-center justify-center gap-2.5 uppercase tracking-wide"
         >
-          <span>👀</span>
-          <span>Lihat Jawaban Bocil</span>
+          <span>Buka Jawaban Bocil! 👇</span>
         </button>
       </div>
 
-      <!-- KARTU 3: BOCIL (PUNCHLINE) -->
+      <!-- KARTU 3: BOCIL (PUNCHLINE - TERSEMBUNYI SECARA DEFAULT) -->
       <article
         id="punchlineCard"
-        class="bg-[#FF90E8] brutal-box-lg rounded-md p-6 sm:p-7 relative punchline-reveal"
+        class="hidden bg-[#FF90E8] brutal-box-lg rounded-md p-6 sm:p-7 relative punchline-reveal"
       >
         <!-- Stiker Sudut Kanan Atas -->
         <div
@@ -382,9 +398,9 @@
     </section>
 
     <!-- ======================================================================
-         ACTION BAR: TOMBOL AMBIL JATAH SEMANGAT & MODE ULANGI
+         ACTION BAR: TOMBOL AMBIL JATAH SEMANGAT & MODE ULANGI (MUNCUL SETELAH DIBUKA)
          ====================================================================== -->
-    <section class="grid grid-cols-1 sm:grid-cols-12 gap-4 mb-10">
+    <section id="actionBarSection" class="hidden grid grid-cols-1 sm:grid-cols-12 gap-4 mb-10 punchline-reveal">
       <!-- Tombol Utama: Ambil Jatah Semangatmu -->
       <button
         id="claimEnergyBtn"
@@ -422,7 +438,7 @@
             Pesan Penutup
           </span>
           <p class="text-base sm:text-lg font-bold leading-relaxed text-white">
-            "Dibuat dengan sepenuh ❤️ — Semoga hari-harimu selalu penuh semangat! ✨"
+            "Dibuat dengan sepenuh ❤️. Semoga hari-harimu selalu penuh semangat! ✨"
           </p>
         </div>
 
@@ -476,6 +492,7 @@
       const punchlineCard = document.getElementById('punchlineCard');
       const revealControlWrapper = document.getElementById('revealControlWrapper');
       const revealBtn = document.getElementById('revealBtn');
+      const actionBarSection = document.getElementById('actionBarSection');
       const toggleSpoilerBtn = document.getElementById('toggleSpoilerBtn');
       const toggleSpoilerText = document.getElementById('toggleSpoilerText');
       const shareBtn = document.getElementById('shareBtn');
@@ -485,7 +502,7 @@
       const toastIcon = document.getElementById('toastIcon');
 
       let energyCount = 0;
-      let isPunchlineVisible = true;
+      let isPunchlineVisible = false;
       let toastTimeout = null;
 
       // Fungsi Menampilkan Toast Notification ala Neo-Brutalism
@@ -592,11 +609,14 @@
         if (visible) {
           revealControlWrapper.classList.add('hidden');
           punchlineCard.classList.remove('hidden', 'punchline-reveal');
+          actionBarSection.classList.remove('hidden', 'punchline-reveal');
           void punchlineCard.offsetWidth;
           punchlineCard.classList.add('punchline-reveal');
+          actionBarSection.classList.add('punchline-reveal');
           toggleSpoilerText.textContent = 'Sembunyikan';
         } else {
           punchlineCard.classList.add('hidden');
+          actionBarSection.classList.add('hidden');
           revealControlWrapper.classList.remove('hidden');
           toggleSpoilerText.textContent = 'Tampilkan';
         }
@@ -607,11 +627,14 @@
         setPunchlineVisibility(!isPunchlineVisible);
       });
 
-      // Event Listener: Tombol "Lihat Jawaban Bocil"
+      // Event Listener: Tombol "Buka Jawaban Bocil! 👇"
       revealBtn.addEventListener('click', (e) => {
         setPunchlineVisibility(true);
         const rect = punchlineCard.getBoundingClientRect();
-        launchBrutalConfetti(rect.left + rect.width / 2, rect.top + 40);
+        const originX = e.clientX || rect.left + rect.width / 2;
+        const originY = e.clientY || rect.top + 40;
+        launchBrutalConfetti(originX, originY);
+        showBrutalToast('😄', 'Tuh Kan Senyum!', 'Jatah semangatmu sudah terbuka di bawah!');
       });
 
       // Event Listener: Tombol "Bagikan Semangat" (Copy teks & link ke clipboard)
